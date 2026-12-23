@@ -32,13 +32,20 @@ async function authorizeOwner(userId, id) {
 
 async function create(userId, body) {
   const data = validate(body, aturan);
-  // user_id diambil dari token, bukan dari isian klien
-  return servisRepository.create({ ...data, user_id: userId });
+  return servisRepository.create({
+    ...data,
+    tanggal: new Date(data.tanggal),
+    user_id: userId,
+  });
 }
 
 async function update(userId, id, body) {
   await authorizeOwner(userId, id);
-  return servisRepository.update(id, validate(body, aturan));
+  const data = validate(body, aturan);
+  return servisRepository.update(id, {
+    ...data,
+    tanggal: new Date(data.tanggal),
+  });
 }
 
 async function remove(userId, id) {

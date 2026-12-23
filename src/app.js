@@ -16,7 +16,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-// Express 5: req.body bernilai undefined kalau klien tidak mengirim body.
+
 app.use((req, res, next) => {
   req.body ??= {};
   next();
@@ -31,21 +31,21 @@ app.get("/api/profile", requireAuth, authHandler.profile);
 app.put("/api/profile", requireAuth, authHandler.updateProfile);
 app.put("/api/profile/password", requireAuth, authHandler.updatePassword);
 
-// Route servis
+// Servis
 app.get("/api/servis", requireAuth, servisHandler.list);
 app.get("/api/servis/:id", requireAuth, servisHandler.detail);
 app.post("/api/servis", requireAuth, servisHandler.create);
 app.put("/api/servis/:id", requireAuth, servisHandler.update);
 app.delete("/api/servis/:id", requireAuth, servisHandler.remove);
 
-// Route kategori
+// Kategori
 app.get("/api/kategori", requireAuth, kategoriHandler.list);
 app.get("/api/kategori/:id", requireAuth, kategoriHandler.detail);
 app.post("/api/kategori", requireAuth, kategoriHandler.create);
 app.put("/api/kategori/:id", requireAuth, kategoriHandler.update);
 app.delete("/api/kategori/:id", requireAuth, kategoriHandler.remove);
 
-// Route transaksi
+// Transaksi
 app.get("/api/transaksi", requireAuth, transaksiHandler.list);
 app.get("/api/transaksi/:id", requireAuth, transaksiHandler.detail);
 app.post("/api/transaksi", requireAuth, transaksiHandler.create);
@@ -53,12 +53,12 @@ app.put("/api/transaksi/:id", requireAuth, transaksiHandler.update);
 app.delete("/api/transaksi/:id", requireAuth, transaksiHandler.remove);
 
 // Laporan
-app.get("/api/laporan/ringkasan", requireAuth, transaksiHandler.ringkasan);
+//app.get("/api/laporan/ringkasan", requireAuth, transaksiHandler.ringkasan);
 
 // Health check
 app.get("/healthz", (req, res) => res.sendStatus(200));
 
-// Dokumentasi Swagger
+// Swagger
 app.get("/swagger/index.html", (req, res) => res.redirect("/swagger/"));
 
 app.use(
@@ -71,14 +71,17 @@ app.use(
   }),
 );
 
-// Route yang tidak dikenal
+// Route tidak ditemukan
 app.use((req, res) => {
-  res
-    .status(404)
-    .json({ error: { message: "route tidak ditemukan", code: "NOT_FOUND" } });
+  res.status(404).json({
+    error: {
+      message: "route tidak ditemukan",
+      code: "NOT_FOUND",
+    },
+  });
 });
 
-// Error handler harus paling akhir
+// Error handler
 app.use(errorHandler);
 
 module.exports = app;
